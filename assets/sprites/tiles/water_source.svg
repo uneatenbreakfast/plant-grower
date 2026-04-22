@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32">
+  <!-- Water Source - Blue wavy water -->
+  <rect x="0" y="0" width="32" height="32" fill="#1E90FF"/>
+  <path d="M 0 8 Q 8 4 16 8 Q 24 12 32 8" stroke="#00BFFF" stroke-width="2" fill="none"/>
+  <path d="M 0 16 Q 8 12 16 16 Q 24 20 32 16" stroke="#00BFFF" stroke-width="2" fill="none"/>
+  <path d="M 0 24 Q 8 20 16 24 Q 24 28 32 24" stroke="#00BFFF" stroke-width="2" fill="none"/>
+  <circle cx="8" cy="8" r="2" fill="#87CEEB"/>
+  <circle cx="24" cy="20" r="2" fill="#87CEEB"/>
+</svg>

@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plant Grower - Visual Preview</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: linear-gradient(180deg, #87CEEB 0%, #228B22 50%, #3D2817 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+        }
+        .hud {
+            background: rgba(0, 0, 0, 0.7);
+            color: white;
+            padding: 15px 25px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            display: flex;
+            gap: 20px;
+            align-items: center;
+            font-size: 18px;
+            width: 100%;
+            max-width: 800px;
+            justify-content: space-between;
+        }
+        .hud-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .game-container {
+            background: rgba(0, 0, 0, 0.1);
+            border: 4px solid #654321;
+            border-radius: 10px;
+            padding: 20px;
+            display: grid;
+            grid-template-columns: repeat(20, 32px);
+            grid-template-rows: repeat(15, 32px);
+            gap: 2px;
+        }
+        .tile {
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            border-radius: 4px;
+        }
+        .sky { background: #87CEEB; }
+        .ground { background: #228B22; border-top: 4px solid #32CD32; }
+        .underground { background: #3D2817; }
+        .seed { background: #8B4513; border-radius: 50%; }
+        .root { background: #A0522D; }
+        .stem { background: #228B22; }
+        .leaf { background: #32CD32; border-radius: 50%; }
+        .flower { background: #FF69B4; border-radius: 50%; }
+        .water { background: #1E90FF; }
+        .mineral { background: #9932CC; }
+        .empty { background: transparent; }
+        .hint {
+            background: rgba(255, 255, 255, 0.9);
+            color: #333;
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 20px;
+            max-width: 800px;
+            text-align: center;
+        }
+        .controls {
+            margin-top: 20px;
+            color: white;
+            text-align: center;
+            font-size: 14px;
+        }
+        h1 {
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+    <h1>🌱 Plant Grower - Visual Preview</h1>
+    
+    <div class="hud">
+        <div class="hud-item">📅 Day: 3</div>
+        <div class="hud-item">💧 Water: 25</div>
+        <div class="hud-item">⛏️ Minerals: 10</div>
+        <div class="hud-item">⚡ Energy: 15</div>
+        <div class="hud-item">🌸 Score: 250</div>
+        <div class="hud-item">⏸️ [Pause]</div>
+    </div>
+
+    <div class="game-container" id="gameGrid"></div>
+
+    <div class="hint">
+        💡 <strong>Hint:</strong> Click on the seed, then click adjacent tiles to grow roots!
+    </div>
+
+    <div class="controls">
+        <p><strong>Controls:</strong> Drag to pan • Pinch to zoom • Tap to grow</p>
+        <p><strong>Objective:</strong> Grow as large as possible before disasters strike!</p>
+    </div>
+
+    <script>
+        const grid = document.getElementById('gameGrid');
+        const rows = 15;
+        const cols = 20;
+        const groundLevel = 6;
+        
+        const tiles = [
+            // Sky layer (rows 0-5)
+            {type: 'sky', emoji: ''},
+            {type: 'sky', emoji: ''},
+            {type: 'sky', emoji: ''},
+            {type: 'sky', emoji: ''},
+            {type: 'sky', emoji: ''},
+            {type: 'sky', emoji: ''},
+            // Ground level (row 6)
+            // Underground (rows 7-14)
+        ];
+        
+        for (let row = 0; row < rows; row++) {
+            for (let col = 0; col < cols; col++) {
+                const tile = document.createElement('div');
+                tile.className = 'tile';
+                
+                if (row < groundLevel) {
+                    tile.classList.add('sky');
+                    if (row === 0 && col === 17) tile.textContent = '☀️';
+                    if (row === 1 && col === 4) tile.textContent = '☁️';
+                    if (row === 2 && col === 12) tile.textContent = '☁️';
+                    if (row === 4 && col === 10) {
+                        tile.classList.remove('sky');
+                        tile.classList.add('leaf');
+                        tile.textContent = '🍃';
+                    }
+                    if (row === 5 && col === 10) {
+                        tile.classList.remove('sky');
+                        tile.classList.add('stem');
+                        tile.textContent = '🌲';
+                    }
+                } else if (row === groundLevel) {
+                    tile.classList.add('ground');
+                    tile.textContent = '🌿';
+                } else {
+                    tile.classList.add('underground');
+                    if (row === 7 && col === 10) {
+                        tile.classList.remove('underground');
+                        tile.classList.add('stem');
+                        tile.textContent = '🌲';
+                    }
+                    if (row === 8 && col === 10) {
+                        tile.classList.remove('underground');
+                        tile.classList.add('seed');
+                        tile.textContent = '🌱';
+                    }
+                    if (row === 9 && col === 10) {
+                        tile.classList.remove('underground');
+                        tile.classList.add('root');
+                        tile.textContent = '🌿';
+                    }
+                    if (row === 10 && col === 10) {
+                        tile.classList.remove('underground');
+                        tile.classList.add('root');
+                        tile.textContent = '🌿';
+                    }
+                    if (row === 11 && col === 10) {
+                        tile.classList.remove('underground');
+                        tile.classList.add('root');
+                        tile.textContent = '🌿';
+                    }
+                    if (row === 10 && col === 8) {
+                        tile.classList.remove('underground');
+                        tile.classList.add('water');
+                        tile.textContent = '💧';
+                    }
+                    if (row === 12 && col === 13) {
+                        tile.classList.remove('underground');
+                        tile.classList.add('mineral');
+                        tile.textContent = '💎';
+                    }
+                    if (row === 11 && col === 11) {
+                        tile.classList.remove('underground');
+                        tile.classList.add('root');
+                        tile.textContent = '🌿';
+                    }
+                }
+                
+                grid.appendChild(tile);
+            }
+        }
+    </script>
+</body>
+</html>

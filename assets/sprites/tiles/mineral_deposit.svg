@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32">
+  <!-- Mineral Deposit - Purple crystals -->
+  <rect x="0" y="16" width="32" height="16" fill="#4B0082"/>
+  <polygon points="8,16 12,8 16,16" fill="#9932CC"/>
+  <polygon points="14,16 18,6 22,16" fill="#BA55D3"/>
+  <polygon points="20,16 24,10 28,16" fill="#9932CC"/>
+  <polygon points="4,16 6,12 8,16" fill="#DA70D6"/>
+  <circle cx="12" cy="12" r="2" fill="#EE82EE"/>
+  <circle cx="18" cy="10" r="1.5" fill="#EE82EE"/>
+  <circle cx="24" cy="12" r="2" fill="#EE82EE"/>
+</svg>

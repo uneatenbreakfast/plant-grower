@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32">
+  <!-- Leaf - Bright green leaf -->
+  <ellipse cx="16" cy="16" rx="14" ry="10" fill="#32CD32"/>
+  <path d="M 16 6 L 16 26" stroke="#228B22" stroke-width="2"/>
+  <path d="M 8 12 L 16 16 L 8 20" stroke="#228B22" stroke-width="1.5" fill="none"/>
+  <path d="M 24 12 L 16 16 L 24 20" stroke="#228B22" stroke-width="1.5" fill="none"/>
+</svg>

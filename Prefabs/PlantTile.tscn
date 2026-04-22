@@ -1,0 +1,17 @@
+[gd_scene load_steps=8 format=3 uid="uid://planttile"]
+
+[ext_resource type="Script" path="res://scripts/Grid/PlantTile.cs" id="1_plant"]
+[ext_resource type="Texture2D" uid="uid://seed_sprite" path="res://assets/sprites/tiles/seed.svg" id="2_seed"]
+[ext_resource type="Texture2D" uid="uid://root_sprite" path="res://assets/sprites/tiles/root.svg" id="3_root"]
+[ext_resource type="Texture2D" uid="uid://stem_sprite" path="res://assets/sprites/tiles/stem.svg" id="4_stem"]
+[ext_resource type="Texture2D" uid="uid://leaf_sprite" path="res://assets/sprites/tiles/leaf.svg" id="5_leaf"]
+[ext_resource type="Texture2D" uid="uid://flower_sprite" path="res://assets/sprites/tiles/flower.svg" id="6_flower"]
+
+[node name="PlantTile" type="Node2D"]
+script = ExtResource("1_plant")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(1, 1)
+texture = ExtResource("2_seed")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
